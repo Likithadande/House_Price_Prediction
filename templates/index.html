@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>House Price Prediction</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background-color: #f4f4f4;
+        }
+
+        .container{
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        input, select{
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        h2{
+            text-align: center;
+            color: green;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>House Price Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <input type="number" name="area" placeholder="Area" required>
+
+        <input type="number" name="bedrooms" placeholder="Bedrooms" required>
+
+        <input type="number" name="bathrooms" placeholder="Bathrooms" required>
+
+        <input type="number" name="stories" placeholder="Stories" required>
+
+        <input type="number" name="parking" placeholder="Parking" required>
+
+        <select name="mainroad">
+            <option value="yes">Main Road - Yes</option>
+            <option value="no">Main Road - No</option>
+        </select>
+
+        <select name="guestroom">
+            <option value="yes">Guest Room - Yes</option>
+            <option value="no">Guest Room - No</option>
+        </select>
+
+        <select name="basement">
+            <option value="yes">Basement - Yes</option>
+            <option value="no">Basement - No</option>
+        </select>
+
+        <button type="submit">Predict Price</button>
+
+    </form>
+
+    <h2>{{ prediction_text }}</h2>
+
+</div>
+
+</body>
+</html>
